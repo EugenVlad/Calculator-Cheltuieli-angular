@@ -1,0 +1,17 @@
+.expense-item {
+    transition: all 0.2s ease-in-out;
+    border: 1px solid #f8fafc;
+}
+
+.expense-item:hover {
+    transform: translateX(5px); /* Efect de mișcare la dreapta */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+}
+
+.border-danger {
+    border-left: 5px solid #ef4444 !important; /* Linia roșie din stânga */
+}
+
+.category-icon span {
+    font-size: 1.2rem;
+}

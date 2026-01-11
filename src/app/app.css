@@ -1,0 +1,33 @@
+/* Fundalul general al aplicației */
+:host {
+    display: block;
+    background-color: #f4f7f9; /* Un gri-albăstrui foarte curat */
+    min-height: 100vh;
+    padding: 40px 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  
+  /* Titlul principal */
+  h1 {
+    font-weight: 800;
+    color: #1a2a3a;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  /* Efect de card bancar pentru toate secțiunile */
+  .col-lg-4, .col-lg-8 > div, app-expense-chart, app-statistics-budget {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.04); /* Umbră foarte soft */
+    margin-bottom: 25px;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+  }
+  
+  /* Efect la hover pe carduri */
+  .col-lg-4:hover, .col-lg-8 > div:hover {
+    transform: translateY(-5px);
+  }

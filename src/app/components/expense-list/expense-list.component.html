@@ -1,0 +1,40 @@
+<div class="card p-4 shadow-sm border-0" style="border-radius: 20px;">
+    <h4 class="mb-4 fw-bold text-dark text-uppercase small">Vizualizare Cheltuieli</h4>
+
+    <div class="alert alert-info d-flex justify-content-between align-items-center mb-4 border-0 shadow-sm" 
+         style="background: linear-gradient(to right, #e0f2fe, #f0f9ff); border-radius: 15px;">
+        <strong class="text-primary">TOTAL CHELTUIT:</strong>
+        <h4 class="mb-0 fw-bold text-primary">{{ totalAmount$ | async | number:'1.2-2' }} RON</h4>
+    </div>
+
+    <div class="modern-list mb-4">
+        <div *ngFor="let expense of expenses$ | async" 
+             class="expense-item d-flex justify-content-between align-items-center p-3 mb-2 bg-white rounded shadow-sm border-start border-danger border-4">
+            
+            <div class="d-flex align-items-center">
+                <div class="category-icon me-3 bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                   <span>💸</span>
+                </div>
+                <div>
+                    <h6 class="mb-0 fw-bold">{{ expense.description }}</h6>
+                    <small class="text-muted">
+                        {{ expense.category }} | {{ expense.date | date:'dd.MM.yyyy' }}
+                    </small>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center">
+                <span class="me-3 fw-bold text-danger" style="font-size: 1.1rem;">
+                    - {{ expense.amount | number:'1.2-2' }} RON
+                </span>
+                <button (click)="onDelete(expense.id)" class="btn btn-sm btn-light text-muted border-0 rounded-circle p-2">
+                    🗑️
+                </button>
+            </div>
+        </div>
+
+        <div *ngIf="!(expenses$ | async)?.length" class="text-center p-5">
+            <p class="text-muted">Nu ai adăugat încă nicio cheltuială. 🐷</p>
+        </div>
+    </div>
+</div>

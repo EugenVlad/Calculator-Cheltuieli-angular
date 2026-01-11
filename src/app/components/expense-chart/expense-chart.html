@@ -1,0 +1,27 @@
+<div class="stats-card">
+    <div class="chart-container" style="position: relative; height:250px; width:250px; margin-bottom: 20px;">
+      <canvas baseChart
+        [data]="doughnutChartData"
+        [options]="doughnutChartOptions"
+        [type]="doughnutChartType">
+      </canvas>
+      <div class="chart-center-text">
+        <span class="total-sum">{{ totalAmount | number:'1.2-2' }}</span>
+        <span class="currency">RON TOTAL</span>
+      </div>
+    </div>
+  
+    <div class="legend-container">
+      <h4 style="border-bottom: 2px solid #FFD700; display: inline-block;">Detalii pe categorii</h4>
+      <div class="legend-list">
+        <div *ngFor="let item of categoryStats; let i = index" class="legend-item">
+          <div class="item-info">
+            <span class="dot" [style.background-color]="chartColors[i]"></span>
+            <strong>{{ item.label }}</strong> 
+            <span class="percent">({{ item.percentage }}%)</span>
+          </div>
+          <span class="cat-value">{{ item.value | number:'1.2-2' }} RON</span>
+        </div>
+      </div>
+    </div>
+  </div>

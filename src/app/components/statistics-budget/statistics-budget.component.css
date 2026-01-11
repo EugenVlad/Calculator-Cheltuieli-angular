@@ -1,0 +1,20 @@
+/* Efect de ridicare pentru carduri */
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15) !important;
+  }
+  
+  /* Stil pentru barele de progres */
+  .progress {
+    background-color: rgba(0,0,0,0.05);
+    overflow: visible;
+  }
+  
+  .progress-bar {
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
